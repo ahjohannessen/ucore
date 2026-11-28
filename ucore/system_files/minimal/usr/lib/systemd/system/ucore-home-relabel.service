@@ -1,0 +1,21 @@
+[Unit]
+Description=uCore restore SELinux labels a key login needs in home directories
+Documentation=https://github.com/ublue-os/ucore/issues/485
+ConditionSecurity=selinux
+ConditionPathIsDirectory=/var/home
+RequiresMountsFor=/var/home
+After=local-fs.target
+# sshd and logins wait until this has finished, whether it succeeded or not.
+# Until systemd-user-sessions has started, pam_nologin rejects logins of users
+# other than root. sshd@.service, started by sshd.socket, is ordered after
+# this in a drop-in.
+Before=sshd.service systemd-user-sessions.service
+
+[Service]
+Type=oneshot
+StateDirectory=ucore/home-relabel-pending
+ExecStart=/usr/sbin/ucore-home-relabel.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

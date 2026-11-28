@@ -13,6 +13,7 @@ systemctl enable gssproxy-workaround.service
 
 
 systemctl enable ucore-paths-provision.service
+systemctl enable ucore-home-relabel.service
 systemctl enable rpm-ostreed-automatic.timer
 
 sed -i 's/#AutomaticUpdatePolicy.*/AutomaticUpdatePolicy=stage/' /etc/rpm-ostreed.conf

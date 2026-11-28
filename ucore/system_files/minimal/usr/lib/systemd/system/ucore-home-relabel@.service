@@ -1,0 +1,12 @@
+[Unit]
+Description=uCore restore default_t SELinux labels in %f
+Documentation=https://github.com/ublue-os/ucore/issues/485
+ConditionSecurity=selinux
+RequiresMountsFor=%f
+
+[Service]
+Type=oneshot
+StateDirectory=ucore/home-relabel-pending
+Nice=19
+IOSchedulingClass=idle
+ExecStart=/usr/sbin/ucore-home-relabel.sh rest %f
